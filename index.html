@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 - CareerCompass</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ============ ANIMATED BACKGROUND ============ */
+#login-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100vh;
+  position: relative;
+  background: linear-gradient(135deg, #fef7f0 0%, #fff5eb 50%, #ffecd2 100%);
+}
+
+/* Animated gradient background */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    -45deg,
+    #ff9a6c,
+    #ffb88c,
+    #ffd4b8,
+    #ffe8d6,
+    #ffcdb2,
+    #ffb4a2
+  );
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating orbs */
+.orbs-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  animation: floatOrb 20s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 120, 80, 0.5);
+  top: -100px;
+  left: -50px;
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.orb-2 {
+  width: 250px;
+  height: 250px;
+  background: rgba(255, 180, 130, 0.6);
+  bottom: -80px;
+  right: -60px;
+  animation-delay: -5s;
+  animation-duration: 22s;
+}
+
+.orb-3 {
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 200, 180, 0.5);
+  top: 40%;
+  left: 30%;
+  animation-delay: -10s;
+  animation-duration: 28s;
+}
+
+.orb-4 {
+  width: 180px;
+  height: 180px;
+  background: rgba(255, 150, 100, 0.4);
+  top: 60%;
+  right: 20%;
+  animation-delay: -15s;
+  animation-duration: 24s;
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -40px) scale(1.05);
+  }
+  50% {
+    transform: translate(-20px, 30px) scale(0.95);
+  }
+  75% {
+    transform: translate(40px, 20px) scale(1.02);
+  }
+}
+
+/* ============ LEFT PANEL ============ */
+.left-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 48px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.left-panel .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5a4035;
+  z-index: 10;
+  position: relative;
+}
+
+.left-panel .logo svg {
+  width: 28px;
+  height: 28px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(255, 120, 80, 0.2);
+}
+
+.characters-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 420px;
+}
+
+.left-panel .footer-links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  color: rgba(90, 64, 53, 0.6);
+  z-index: 10;
+  position: relative;
+}
+
+.left-panel .footer-links a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.left-panel .footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #ff7f50;
+  transition: width 0.3s ease;
+}
+
+.left-panel .footer-links a:hover {
+  color: #ff6b3d;
+}
+
+.left-panel .footer-links a:hover::after {
+  width: 100%;
+}
+
+/* ============ RIGHT PANEL ============ */
+.right-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 1;
+}
+
+.right-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 120, 80, 0.3),
+    transparent
+  );
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Sparkle icon */
+.sparkle-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.sparkle-icon svg {
+  width: 32px;
+  height: 32px;
+  animation: sparklePulse 3s ease-in-out infinite;
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.8;
+  }
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.form-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #4a3728;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.form-header p {
+  font-size: 14px;
+  color: #8a7a6d;
+}
+
+/* Form fields */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a4035;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.form-group .input-wrapper {
+  position: relative;
+}
+
+.form-group input {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-bottom: 2px solid #e8ddd5;
+  padding: 0 40px 0 0;
+  font-size: 15px;
+  font-family: inherit;
+  color: #4a3728;
+  background: transparent;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  border-bottom-color: #ff7f50;
+}
+
+.form-group input:focus + .input-line {
+  transform: scaleX(1);
+}
+
+.input-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ff7f50, #ff9a6c);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.form-group input::placeholder {
+  color: #c4b8af;
+}
+
+.form-group input[type="password"]:not(:placeholder-shown) {
+  font-family: inherit;
+  letter-spacing: 2px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #a08878;
+  padding: 6px;
+  transition: all 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: #ff7f50;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Remember & Forgot */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6a5a4d;
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #ff7f50;
+  cursor: pointer;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: #ff6b3d;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.forgot-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #ff6b3d;
+  transition: width 0.3s ease;
+}
+
+.forgot-link:hover::after {
+  width: 100%;
+}
+
+/* Buttons */
+.btn-login {
+  position: relative;
+  width: 100%;
+  height: 52px;
+  border-radius: 26px;
+  border: none;
+  background: linear-gradient(135deg, #ff7f50, #ff6b3d);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 20px rgba(255, 127, 80, 0.4);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff9a6c, #ff7f50);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 127, 80, 0.5);
+}
+
+.btn-login:hover::before {
+  opacity: 1;
+}
+
+.btn-login:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(255, 127, 80, 0.4);
+}
+
+.btn-login .btn-text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-login .btn-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(60px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.btn-login:hover .btn-icon {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+.btn-login:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner for loading */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-login.loading .spinner {
+  display: inline-block;
+}
+
+.btn-login.loading .btn-text span {
+  display: none;
+}
+
+.btn-google {
+  position: relative;
+  width: 100%;
+  height: 52px;
+  border-radius: 26px;
+  border: 1.5px solid #e8ddd5;
+  background: #fff;
+  color: #5a4035;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn-google:hover {
+  border-color: #ff9a6c;
+  background: rgba(255, 127, 80, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 127, 80, 0.15);
+}
+
+.btn-google .btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.google-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Sign up link */
+.signup-link {
+  text-align: center;
+  font-size: 13px;
+  color: #8a7a6d;
+  margin-top: 32px;
+}
+
+.signup-link a {
+  color: #ff6b3d;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.signup-link a:hover {
+  color: #ff7f50;
+}
+
+/* ============ ANIMATED CHARACTERS ============ */
+.characters-scene {
+  position: relative;
+  width: 480px;
+  height: 360px;
+}
+
+/* Character base styles */
+.character {
+  position: absolute;
+  bottom: 0;
+  transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: bottom center;
+}
+
+/* Breathing animation for all characters */
+.character {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.char-purple { animation-delay: 0s; }
+.char-black { animation-delay: 0.5s; }
+.char-orange { animation-delay: 1s; }
+.char-yellow { animation-delay: 1.5s; }
+
+@keyframes breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Purple rectangle */
+.char-purple {
+  left: 60px;
+  width: 170px;
+  height: 370px;
+  background: linear-gradient(180deg, #9f7aea 0%, #805ad5 100%);
+  border-radius: 10px 10px 0 0;
+  z-index: 1;
+  box-shadow: 0 10px 40px rgba(128, 90, 213, 0.3);
+}
+
+/* Black rectangle */
+.char-black {
+  left: 220px;
+  width: 115px;
+  height: 290px;
+  background: linear-gradient(180deg, #4a4a4a 0%, #2d2d2d 100%);
+  border-radius: 8px 8px 0 0;
+  z-index: 2;
+  box-shadow: 0 10px 30px rgba(45, 45, 45, 0.3);
+}
+
+/* Orange semi-circle */
+.char-orange {
+  left: 0;
+  width: 230px;
+  height: 190px;
+  background: linear-gradient(180deg, #ffb88c 0%, #ff9a6c 100%);
+  border-radius: 115px 115px 0 0;
+  z-index: 3;
+  box-shadow: 0 10px 30px rgba(255, 154, 108, 0.4);
+}
+
+/* Yellow rounded */
+.char-yellow {
+  left: 290px;
+  width: 135px;
+  height: 215px;
+  background: linear-gradient(180deg, #ffd75e 0%, #f6c231 100%);
+  border-radius: 68px 68px 0 0;
+  z-index: 4;
+  box-shadow: 0 10px 30px rgba(246, 194, 49, 0.4);
+}
+
+/* Eyes container */
+.eyes {
+  position: absolute;
+  display: flex;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Eyeball (white with pupil) */
+.eyeball {
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: height 0.15s ease, transform 0.3s ease;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Pupil */
+.pupil {
+  border-radius: 50%;
+  background: #2D2D2D;
+  transition: transform 0.15s ease-out;
+}
+
+/* Bare pupil (no white eyeball) */
+.bare-pupil {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2D2D2D;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Yellow mouth */
+.yellow-mouth {
+  position: absolute;
+  width: 50px;
+  height: 4px;
+  background: #2D2D2D;
+  border-radius: 2px;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Shake-head animation */
+@keyframes shakeHead {
+  0%, 100% { translate: 0 0; }
+  10%  { translate: -9px 0; }
+  20%  { translate: 7px 0; }
+  30%  { translate: -6px 0; }
+  40%  { translate: 5px 0; }
+  50%  { translate: -4px 0; }
+  60%  { translate: 3px 0; }
+  70%  { translate: -2px 0; }
+  80%  { translate: 1px 0; }
+  90%  { translate: -0.5px 0; }
+}
+
+.eyes.shake-head, .yellow-mouth.shake-head, .orange-mouth.shake-head {
+  animation: shakeHead 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Sad mouth (curved down) for orange character on error */
+.orange-mouth {
+  position: absolute;
+  width: 28px;
+  height: 14px;
+  border: 3px solid #2D2D2D;
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orange-mouth.visible {
+  opacity: 1;
+}
+
+/* Error styles */
+.error-msg {
+  display: none;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #c53030;
+  background: rgba(197, 48, 48, 0.08);
+  border: 1px solid rgba(197, 48, 48, 0.2);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group input.error {
+  border-bottom-color: #c53030;
+}
+
+.form-group label.error-label {
+  color: #c53030;
+}
+
+/* Success animation */
+@keyframes successPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #login-page { grid-template-columns: 1fr; }
+  .left-panel { display: none; }
+  .right-panel {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(255, 127, 80, 0.3);
+  color: #4a3728;
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="animated-bg"></div>
+
+<!-- Floating Orbs -->
+<div class="orbs-container">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<!-- Login Page -->
+<div id="login-page">
+  <!-- Left Panel -->
+  <div class="left-panel">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 9H9L12 2Z"/><path d="M12 22L9 15H15L12 22Z"/><path d="M2 12L9 9V15L2 12Z"/><path d="M22 12L15 15V9L22 12Z"/></svg>
+      <span>zomboy</span>
+    </div>
+    <div class="characters-wrapper">
+      <div class="characters-scene" id="characters-scene">
+        <!-- Purple character -->
+        <div class="character char-purple" id="char-purple">
+          <div class="eyes" id="purple-eyes" style="left:45px;top:40px;gap:28px;">
+            <div class="eyeball" id="purple-eye-l" style="width:18px;height:18px;">
+              <div class="pupil" id="purple-pupil-l" style="width:7px;height:7px;"></div>
+            </div>
+            <div class="eyeball" id="purple-eye-r" style="width:18px;height:18px;">
+              <div class="pupil" id="purple-pupil-r" style="width:7px;height:7px;"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Black character -->
+        <div class="character char-black" id="char-black">
+          <div class="eyes" id="black-eyes" style="left:26px;top:32px;gap:20px;">
+            <div class="eyeball" id="black-eye-l" style="width:16px;height:16px;">
+              <div class="pupil" id="black-pupil-l" style="width:6px;height:6px;"></div>
+            </div>
+            <div class="eyeball" id="black-eye-r" style="width:16px;height:16px;">
+              <div class="pupil" id="black-pupil-r" style="width:6px;height:6px;"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Orange character -->
+        <div class="character char-orange" id="char-orange">
+          <div class="eyes" id="orange-eyes" style="left:82px;top:90px;gap:28px;">
+            <div class="bare-pupil" id="orange-pupil-l"></div>
+            <div class="bare-pupil" id="orange-pupil-r"></div>
+          </div>
+          <div class="orange-mouth" id="orange-mouth" style="left:90px;top:120px;"></div>
+        </div>
+        <!-- Yellow character -->
+        <div class="character char-yellow" id="char-yellow">
+          <div class="eyes" id="yellow-eyes" style="left:52px;top:40px;gap:20px;">
+            <div class="bare-pupil" id="yellow-pupil-l"></div>
+            <div class="bare-pupil" id="yellow-pupil-r"></div>
+          </div>
+          <div class="yellow-mouth" id="yellow-mouth" style="left:40px;top:88px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">隐私政策</a>
+      <a href="#">服务条款</a>
+      <a href="#">联系我们</a>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="right-panel">
+    <div class="form-container">
+      <div class="sparkle-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L13.5 9H10.5L12 2Z" fill="#ff7f50"/>
+          <path d="M12 22L10.5 15H13.5L12 22Z" fill="#ff7f50"/>
+          <path d="M2 12L9 10.5V13.5L2 12Z" fill="#ff7f50"/>
+          <path d="M22 12L15 13.5V10.5L22 12Z" fill="#ff7f50"/>
+        </svg>
+      </div>
+      <div class="form-header">
+        <h1>欢迎回来！</h1>
+        <p>请输入您的登录信息</p>
+      </div>
+
+      <form id="login-form" onsubmit="return false;">
+        <div class="form-group">
+          <label id="email-label" for="email">邮箱</label>
+          <div class="input-wrapper">
+            <input type="email" id="email" placeholder="请输入邮箱地址" autocomplete="off" />
+            <div class="input-line"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="password-label" for="password">密码</label>
+          <div class="input-wrapper">
+            <input type="password" id="password" placeholder="请输入密码" />
+            <button type="button" class="toggle-password" id="toggle-password">
+              <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="eye-off-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" checked /> 30天内记住我
+          </label>
+          <a href="#" class="forgot-link">忘记密码？</a>
+        </div>
+
+        <div class="error-msg" id="error-msg"></div>
+
+        <button type="submit" class="btn-login" id="btn-login">
+          <span class="btn-text">
+            <span>登 录</span>
+            <div class="spinner"></div>
+          </span>
+          <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button type="button" class="btn-google" id="btn-google">
+          <span class="btn-text">
+            <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A11.96 11.96 0 001 12c0 1.94.46 3.77 1.18 5.07l3.66-2.84v-.14z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Google 登录
+          </span>
+        </button>
+      </form>
+
+      <div class="signup-link">
+        还没有账号？<a href="#">立即注册</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ PASSWORD TOGGLE ============
+const passwordInput = document.getElementById('password');
+const emailInput = document.getElementById('email');
+const toggleBtn = document.getElementById('toggle-password');
+const eyeIcon = document.getElementById('eye-icon');
+const eyeOffIcon = document.getElementById('eye-off-icon');
+let showPassword = false;
+let isLoginError = false;
+
+toggleBtn.addEventListener('click', () => {
+  showPassword = !showPassword;
+  passwordInput.type = showPassword ? 'text' : 'password';
+  eyeIcon.style.display = showPassword ? 'none' : 'block';
+  eyeOffIcon.style.display = showPassword ? 'block' : 'none';
+  updateCharacters();
+});
+
+// ============ MOUSE TRACKING & CHARACTER ANIMATION ============
+let mouseX = 0, mouseY = 0;
+let isTyping = false;
+let isLookingAtEachOther = false;
+let isPurpleBlinking = false;
+let isBlackBlinking = false;
+let isPurplePeeking = false;
+let typingTimer = null;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  if (!isTyping && !isLoginError) updateCharacters();
+});
+
+let isPasswordFocused = false;
+
+// Typing detection
+emailInput.addEventListener('focus', () => { setTyping(true); });
+emailInput.addEventListener('blur', () => { setTyping(false); });
+emailInput.addEventListener('input', () => { updateCharacters(); });
+passwordInput.addEventListener('focus', () => { isPasswordFocused = true; updateCharacters(); });
+passwordInput.addEventListener('blur', () => { isPasswordFocused = false; updateCharacters(); });
+passwordInput.addEventListener('input', () => { updateCharacters(); });
+
+function setTyping(typing) {
+  isTyping = typing;
+  if (typing) {
+    isLookingAtEachOther = true;
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(() => { isLookingAtEachOther = false; updateCharacters(); }, 800);
+  } else {
+    isLookingAtEachOther = false;
+  }
+  updateCharacters();
+}
+
+// Blinking
+function scheduleBlinkPurple() {
+  setTimeout(() => {
+    isPurpleBlinking = true;
+    updateCharacters();
+    setTimeout(() => {
+      isPurpleBlinking = false;
+      updateCharacters();
+      scheduleBlinkPurple();
+    }, 150);
+  }, Math.random() * 4000 + 3000);
+}
+
+function scheduleBlinkBlack() {
+  setTimeout(() => {
+    isBlackBlinking = true;
+    updateCharacters();
+    setTimeout(() => {
+      isBlackBlinking = false;
+      updateCharacters();
+      scheduleBlinkBlack();
+    }, 150);
+  }, Math.random() * 4000 + 3000);
+}
+
+scheduleBlinkPurple();
+scheduleBlinkBlack();
+
+// Purple peeking when password is visible
+function schedulePeek() {
+  if (passwordInput.value.length > 0 && showPassword) {
+    setTimeout(() => {
+      if (passwordInput.value.length > 0 && showPassword) {
+        isPurplePeeking = true;
+        updateCharacters();
+        setTimeout(() => {
+          isPurplePeeking = false;
+          updateCharacters();
+          schedulePeek();
+        }, 800);
+      }
+    }, Math.random() * 3000 + 2000);
+  }
+}
+
+// Watch for password visibility changes to trigger peeking
+toggleBtn.addEventListener('click', () => {
+  if (showPassword) schedulePeek();
+});
+
+// Calculate character position based on mouse
+function calcPosition(el) {
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 3;
+  const dx = mouseX - cx;
+  const dy = mouseY - cy;
+  const faceX = Math.max(-15, Math.min(15, dx / 20));
+  const faceY = Math.max(-10, Math.min(10, dy / 30));
+  const bodySkew = Math.max(-6, Math.min(6, -dx / 120));
+  return { faceX, faceY, bodySkew };
+}
+
+function calcPupilOffset(el, maxDist) {
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const dx = mouseX - cx;
+  const dy = mouseY - cy;
+  const dist = Math.min(Math.sqrt(dx * dx + dy * dy), maxDist);
+  const angle = Math.atan2(dy, dx);
+  return { x: Math.cos(angle) * dist, y: Math.sin(angle) * dist };
+}
+
+function updateCharacters() {
+  const purple = document.getElementById('char-purple');
+  const black = document.getElementById('char-black');
+  const orange = document.getElementById('char-orange');
+  const yellow = document.getElementById('char-yellow');
+
+  const purplePos = calcPosition(purple);
+  const blackPos = calcPosition(black);
+  const orangePos = calcPosition(orange);
+  const yellowPos = calcPosition(yellow);
+
+  const pwdLen = passwordInput.value.length;
+  const isShowingPwd = pwdLen > 0 && showPassword;
+  const isLookingAway = isPasswordFocused && !showPassword;
+
+  // ---- Purple body ----
+  if (isShowingPwd) {
+    purple.style.transform = 'translateY(-8px) skewX(0deg)';
+    purple.style.height = '370px';
+  } else if (isLookingAway) {
+    purple.style.transform = 'translateY(-8px) skewX(-14deg) translateX(-20px)';
+    purple.style.height = '410px';
+  } else if (isTyping) {
+    purple.style.transform = `translateY(-8px) skewX(${(purplePos.bodySkew || 0) - 12}deg) translateX(40px)`;
+    purple.style.height = '410px';
+  } else {
+    purple.style.transform = `translateY(-8px) skewX(${purplePos.bodySkew}deg)`;
+    purple.style.height = '370px';
+  }
+
+  // Purple eyes
+  const purpleEyes = document.getElementById('purple-eyes');
+  const purpleEyeL = document.getElementById('purple-eye-l');
+  const purpleEyeR = document.getElementById('purple-eye-r');
+  const purplePupilL = document.getElementById('purple-pupil-l');
+  const purplePupilR = document.getElementById('purple-pupil-r');
+
+  purpleEyeL.style.height = isPurpleBlinking ? '2px' : '18px';
+  purpleEyeR.style.height = isPurpleBlinking ? '2px' : '18px';
+
+  if (isLoginError) {
+    purpleEyes.style.left = '30px';
+    purpleEyes.style.top = '55px';
+    purplePupilL.style.transform = 'translate(-3px, 4px)';
+    purplePupilR.style.transform = 'translate(-3px, 4px)';
+  } else if (isLookingAway) {
+    purpleEyes.style.left = '20px';
+    purpleEyes.style.top = '25px';
+    purplePupilL.style.transform = 'translate(-5px, -5px)';
+    purplePupilR.style.transform = 'translate(-5px, -5px)';
+  } else if (isShowingPwd) {
+    purpleEyes.style.left = '20px';
+    purpleEyes.style.top = '35px';
+    const px = isPurplePeeking ? 4 : -4;
+    const py = isPurplePeeking ? 5 : -4;
+    purplePupilL.style.transform = `translate(${px}px, ${py}px)`;
+    purplePupilR.style.transform = `translate(${px}px, ${py}px)`;
+  } else if (isLookingAtEachOther) {
+    purpleEyes.style.left = '55px';
+    purpleEyes.style.top = '65px';
+    purplePupilL.style.transform = 'translate(3px, 4px)';
+    purplePupilR.style.transform = 'translate(3px, 4px)';
+  } else {
+    purpleEyes.style.left = (45 + purplePos.faceX) + 'px';
+    purpleEyes.style.top = (40 + purplePos.faceY) + 'px';
+    const po = calcPupilOffset(purpleEyeL, 5);
+    purplePupilL.style.transform = `translate(${po.x}px, ${po.y}px)`;
+    purplePupilR.style.transform = `translate(${po.x}px, ${po.y}px)`;
+  }
+
+  // ---- Black body ----
+  if (isShowingPwd) {
+    black.style.transform = 'translateY(-8px) skewX(0deg)';
+  } else if (isLookingAway) {
+    black.style.transform = 'translateY(-8px) skewX(12deg) translateX(-10px)';
+  } else if (isLookingAtEachOther) {
+    black.style.transform = `translateY(-8px) skewX(${(blackPos.bodySkew || 0) * 1.5 + 10}deg) translateX(20px)`;
+  } else if (isTyping) {
+    black.style.transform = `translateY(-8px) skewX(${(blackPos.bodySkew || 0) * 1.5}deg)`;
+  } else {
+    black.style.transform = `translateY(-8px) skewX(${blackPos.bodySkew}deg)`;
+  }
+
+  // Black eyes
+  const blackEyes = document.getElementById('black-eyes');
+  const blackEyeL = document.getElementById('black-eye-l');
+  const blackEyeR = document.getElementById('black-eye-r');
+  const blackPupilL = document.getElementById('black-pupil-l');
+  const blackPupilR = document.getElementById('black-pupil-r');
+
+  blackEyeL.style.height = isBlackBlinking ? '2px' : '16px';
+  blackEyeR.style.height = isBlackBlinking ? '2px' : '16px';
+
+  if (isLoginError) {
+    blackEyes.style.left = '15px';
+    blackEyes.style.top = '40px';
+    blackPupilL.style.transform = 'translate(-3px, 4px)';
+    blackPupilR.style.transform = 'translate(-3px, 4px)';
+  } else if (isLookingAway) {
+    blackEyes.style.left = '10px';
+    blackEyes.style.top = '20px';
+    blackPupilL.style.transform = 'translate(-4px, -5px)';
+    blackPupilR.style.transform = 'translate(-4px, -5px)';
+  } else if (isShowingPwd) {
+    blackEyes.style.left = '10px';
+    blackEyes.style.top = '28px';
+    blackPupilL.style.transform = 'translate(-4px, -4px)';
+    blackPupilR.style.transform = 'translate(-4px, -4px)';
+  } else if (isLookingAtEachOther) {
+    blackEyes.style.left = '32px';
+    blackEyes.style.top = '12px';
+    blackPupilL.style.transform = 'translate(0px, -4px)';
+    blackPupilR.style.transform = 'translate(0px, -4px)';
+  } else {
+    blackEyes.style.left = (26 + blackPos.faceX) + 'px';
+    blackEyes.style.top = (32 + blackPos.faceY) + 'px';
+    const bo = calcPupilOffset(blackEyeL, 4);
+    blackPupilL.style.transform = `translate(${bo.x}px, ${bo.y}px)`;
+    blackPupilR.style.transform = `translate(${bo.x}px, ${bo.y}px)`;
+  }
+
+  // ---- Orange body ----
+  const orangeMouth = document.getElementById('orange-mouth');
+  if (isLoginError) {
+    orangeMouth.style.left = (80 + orangePos.faceX) + 'px';
+    orangeMouth.style.top = '130px';
+  }
+  if (isShowingPwd) {
+    orange.style.transform = 'translateY(-8px) skewX(0deg)';
+  } else {
+    orange.style.transform = `translateY(-8px) skewX(${orangePos.bodySkew}deg)`;
+  }
+
+  // Orange eyes
+  const orangeEyes = document.getElementById('orange-eyes');
+  const orangePupilL = document.getElementById('orange-pupil-l');
+  const orangePupilR = document.getElementById('orange-pupil-r');
+
+  if (isLoginError) {
+    orangeEyes.style.left = '60px';
+    orangeEyes.style.top = '95px';
+    orangePupilL.style.transform = 'translate(-3px, 4px)';
+    orangePupilR.style.transform = 'translate(-3px, 4px)';
+  } else if (isLookingAway) {
+    orangeEyes.style.left = '50px';
+    orangeEyes.style.top = '75px';
+    orangePupilL.style.transform = 'translate(-5px, -5px)';
+    orangePupilR.style.transform = 'translate(-5px, -5px)';
+  } else if (isShowingPwd) {
+    orangeEyes.style.left = '50px';
+    orangeEyes.style.top = '85px';
+    orangePupilL.style.transform = 'translate(-5px, -4px)';
+    orangePupilR.style.transform = 'translate(-5px, -4px)';
+  } else {
+    orangeEyes.style.left = (82 + orangePos.faceX) + 'px';
+    orangeEyes.style.top = (90 + orangePos.faceY) + 'px';
+    const oo = calcPupilOffset(orangePupilL, 5);
+    orangePupilL.style.transform = `translate(${oo.x}px, ${oo.y}px)`;
+    orangePupilR.style.transform = `translate(${oo.x}px, ${oo.y}px)`;
+  }
+
+  // ---- Yellow body ----
+  if (isShowingPwd) {
+    yellow.style.transform = 'translateY(-8px) skewX(0deg)';
+  } else {
+    yellow.style.transform = `translateY(-8px) skewX(${yellowPos.bodySkew}deg)`;
+  }
+
+  // Yellow eyes & mouth
+  const yellowEyes = document.getElementById('yellow-eyes');
+  const yellowPupilL = document.getElementById('yellow-pupil-l');
+  const yellowPupilR = document.getElementById('yellow-pupil-r');
+  const yellowMouth = document.getElementById('yellow-mouth');
+
+  if (isLoginError) {
+    yellowEyes.style.left = '35px';
+    yellowEyes.style.top = '45px';
+    yellowPupilL.style.transform = 'translate(-3px, 4px)';
+    yellowPupilR.style.transform = 'translate(-3px, 4px)';
+    yellowMouth.style.left = '30px';
+    yellowMouth.style.top = '92px';
+    yellowMouth.style.transform = 'rotate(-8deg)';
+  } else if (isLookingAway) {
+    yellowEyes.style.left = '20px';
+    yellowEyes.style.top = '30px';
+    yellowPupilL.style.transform = 'translate(-5px, -5px)';
+    yellowPupilR.style.transform = 'translate(-5px, -5px)';
+    yellowMouth.style.left = '15px';
+    yellowMouth.style.top = '78px';
+    yellowMouth.style.transform = 'rotate(0deg)';
+  } else if (isShowingPwd) {
+    yellowEyes.style.left = '20px';
+    yellowEyes.style.top = '35px';
+    yellowPupilL.style.transform = 'translate(-5px, -4px)';
+    yellowPupilR.style.transform = 'translate(-5px, -4px)';
+    yellowMouth.style.left = '10px';
+    yellowMouth.style.top = '88px';
+    yellowMouth.style.transform = 'rotate(0deg)';
+  } else {
+    yellowEyes.style.left = (52 + yellowPos.faceX) + 'px';
+    yellowEyes.style.top = (40 + yellowPos.faceY) + 'px';
+    const yo = calcPupilOffset(yellowPupilL, 5);
+    yellowPupilL.style.transform = `translate(${yo.x}px, ${yo.y}px)`;
+    yellowPupilR.style.transform = `translate(${yo.x}px, ${yo.y}px)`;
+    yellowMouth.style.left = (40 + yellowPos.faceX) + 'px';
+    yellowMouth.style.top = (88 + yellowPos.faceY) + 'px';
+    yellowMouth.style.transform = 'rotate(0deg)';
+  }
+}
+
+// ============ LOGIN ERROR ANIMATION ============
+let errorRecoverTimer = null;
+const shakeIds = ['purple-eyes','black-eyes','orange-eyes','yellow-eyes','yellow-mouth','orange-mouth'];
+
+function triggerLoginError() {
+  if (errorRecoverTimer) {
+    clearTimeout(errorRecoverTimer);
+    errorRecoverTimer = null;
+  }
+
+  const shakeEls = shakeIds.map(id => document.getElementById(id));
+  shakeEls.forEach(el => el.classList.remove('shake-head'));
+  void document.body.offsetHeight;
+
+  isLoginError = true;
+  isPasswordFocused = false;
+  updateCharacters();
+
+  document.getElementById('orange-mouth').classList.add('visible');
+
+  setTimeout(() => {
+    shakeEls.forEach(el => el.classList.add('shake-head'));
+  }, 350);
+
+  errorRecoverTimer = setTimeout(() => {
+    isLoginError = false;
+    errorRecoverTimer = null;
+    document.getElementById('orange-mouth').classList.remove('visible');
+    shakeEls.forEach(el => el.classList.remove('shake-head'));
+    updateCharacters();
+  }, 2500);
+}
+
+// ============ FORM VALIDATION ============
+document.getElementById('login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = emailInput.value.trim();
+  const pwd = passwordInput.value;
+  const errEl = document.getElementById('error-msg');
+  const emailLabel = document.getElementById('email-label');
+  const pwdLabel = document.getElementById('password-label');
+  const btn = document.getElementById('btn-login');
+
+  // Reset
+  errEl.style.display = 'none';
+  emailInput.classList.remove('error');
+  passwordInput.classList.remove('error');
+  emailLabel.classList.remove('error-label');
+  pwdLabel.classList.remove('error-label');
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    emailInput.classList.add('error');
+    emailLabel.classList.add('error-label');
+    errEl.textContent = '请输入有效的邮箱地址。';
+    errEl.style.display = 'block';
+    triggerLoginError();
+    return;
+  }
+
+  if (!pwd || pwd.length < 6) {
+    passwordInput.classList.add('error');
+    pwdLabel.classList.add('error-label');
+    errEl.textContent = '密码至少需要6个字符。';
+    errEl.style.display = 'block';
+    triggerLoginError();
+    return;
+  }
+
+  // Show loading state
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    errEl.textContent = '邮箱或密码错误，请重试。';
+    errEl.style.display = 'block';
+    passwordInput.classList.add('error');
+    pwdLabel.classList.add('error-label');
+    triggerLoginError();
+  }, 1500);
+});
+
+// Initial render
+updateCharacters();
+</script>
+</body>
+</html>
